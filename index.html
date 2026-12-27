@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<!-- Finanças. — controle financeiro pessoal · © 2026 Tiago. Uso pessoal. -->
+<!-- Finanças. — as contas da casa · © 2026 Tiago. Uso pessoal. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F4B55">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Finanças.">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Finanças">
 <title>Finanças.</title>
 <script src="tema.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -20,54 +22,15 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="trava" id="trava" hidden>
-  <form class="trava-caixa" id="trava-form" data-form="destravar">
-    <img src="icons/marca.png" width="64" height="64" alt="">
-    <h1>Finanças.</h1>
-    <p>Digite sua senha para abrir.</p>
-    <input type="password" id="trava-senha" name="senha" class="campo" autocomplete="current-password" aria-label="Senha" placeholder="Senha">
-    <p class="erro" id="trava-erro" role="alert"></p>
-    <button class="btn pri largo" type="submit">Entrar</button>
-  </form>
+<div class="app">
+  <main class="rola" id="tela"></main>
+  <nav class="dock" id="dock" aria-label="Ações rápidas"></nav>
 </div>
-
-<div class="app" id="app">
-  <header class="topo" id="topo">
-    <div class="topo-l1">
-      <button class="marca-topo" type="button" data-act="jan" data-id="resumo" title="Resumo do mês"><img src="icons/marca.png" width="30" height="30" alt=""><b>Finanças.</b></button>
-      <div class="mes-nav">
-        <button class="btn-ico" type="button" data-act="mesAnt" aria-label="Mês anterior" title="Mês anterior"></button>
-        <button class="mes-lbl" type="button" data-act="menuMes" id="mes-lbl" title="Escolher ou criar mês"></button>
-        <button class="btn-ico" type="button" data-act="mesProx" aria-label="Próximo mês" title="Próximo mês"></button>
-      </div>
-      <div class="topo-dir">
-        <button class="chip-livre" type="button" id="chip-livre" data-act="jan" data-id="resumo" title="Quanto ainda posso gastar este mês"></button>
-        <button class="btn mini pri" type="button" data-act="menuCriar" id="bt-novo"></button>
-        <button class="btn-ico" type="button" data-act="desfazer" id="bt-desf" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"></button>
-        <button class="btn-ico" type="button" data-act="refazer" id="bt-ref" title="Refazer (Ctrl+Y)" aria-label="Refazer"></button>
-        <button class="btn-ico" type="button" data-act="buscar" id="bt-buscar" title="Buscar (Ctrl+L)" aria-label="Buscar"></button>
-        <button class="btn-ico" type="button" data-act="tema" id="bt-tema" title="Modo noturno / modo dia" aria-label="Trocar tema"></button>
-        <span class="salvo" id="salvo" title=""><i></i><span>Abrindo…</span></span>
-      </div>
-    </div>
-    <nav class="menu" id="menu" aria-label="Janelas"></nav>
-  </header>
-  <main class="mesa" id="mesa" aria-live="off"></main>
-</div>
-<button class="fab" type="button" data-act="menuCriar" id="fab" aria-label="Criar"></button>
-<div class="avisos" id="avisos" aria-live="polite"></div>
-<div class="busca-fundo" id="busca" hidden>
-  <div class="busca" role="dialog" aria-label="Buscar">
-    <div class="busca-campo"><span id="busca-ico"></span><input id="busca-q" autocomplete="off" placeholder="Buscar conta, gasto, mês, meta ou ação…" aria-label="Buscar"><kbd>Esc</kbd></div>
-    <ul class="busca-res" id="busca-res" role="listbox"></ul>
-    <div class="busca-rod">↑ ↓ para escolher · Enter abre · Ctrl+L de qualquer lugar</div>
-  </div>
-</div>
-<div class="pop" id="pop" hidden></div>
-<input type="file" id="arq" accept=".json,application/json" hidden>
+<div id="folha" hidden></div>
+<div class="aviso" id="aviso" role="status" hidden></div>
+<noscript>O Finanças precisa do JavaScript ligado.</noscript>
 <script src="nucleo.js"></script>
-<script src="janelas.js"></script>
-<script src="graficos.js"></script>
+<script src="nuvem.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

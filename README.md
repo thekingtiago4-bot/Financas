@@ -1,11 +1,9 @@
 # Finanças.
 
-Controle financeiro pessoal, com a mesma cara do Health Log: tudo em **janelas flutuantes** que você arrasta, redimensiona, fixa (alfinete) e que ficam onde você deixou. Contas do mês, rendas (dia 1 pagamento, dia 30 VA), gastos do dia a dia, calendário, metas e um assistente que avisa quando você está gastando demais.
+As contas da casa no celular: entradas, contas, cartões de crédito (com cada compra), diversos, empréstimos, o que sobrou e quanto cada um guardou. App web instalável (PWA), feito para iPhone, em preto e branco com modo escuro.
 
-App web instalável (PWA), sem servidor: os dados ficam **só no aparelho** (localStorage), com cópias automáticas e exportação em arquivo.
-
-- **Abrir:** servir a pasta por http(s) — por exemplo `python3 -m http.server 8080` — e acessar `http://localhost:8080`. No GitHub Pages: Settings → Pages → branch `main`, pasta `/`.
-- **iPhone:** abrir o endereço no Safari → Compartilhar → Adicionar à Tela de Início.
+- **Instalar no iPhone:** abrir https://thekingtiago4-bot.github.io/Financas/ no Safari → Compartilhar → Adicionar à Tela de Início.
+- **Dados:** ficam no aparelho. Para dois celulares com os mesmos dados: Ajustes → Dois celulares (usa um repositório privado do GitHub como caderno).
 - **Testes:** `node testes/regressao.js` (precisa do Playwright).
 
 Veja `CLAUDE.md` para as regras do projeto.
